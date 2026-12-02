@@ -47,7 +47,7 @@ Same-day setup with no implementation fee and no consultants: a guided setup dra
 - [Intelligence and reporting](https://www.centaurcrm.com/intelligence.html): for sales managers; pipeline and forecast, team KPIs and targets, dashboards and reports, Signals and weekly Intelligence findings, all counted from the CRM's own records
 - [Campaigns and tracking](https://www.centaurcrm.com/campaigns.html): email campaigns and landing pages inside the CRM; one buyer's journey from campaign sent to click, landing page, reply, meeting and deal; what each campaign's results show
 - [ROI calculator](https://www.centaurcrm.com/roi.html): an illustration of the admin hours the agents could give back, from your own numbers
-- [Partner programme](https://www.centaurcrm.com/partners.html): for CRM consultants and integrators: 30% of subscriptions in year one, 15% after for the life of the client, partners keep all services revenue; apply or register a deal
+- [Partner programme](https://www.centaurcrm.com/partners.html): for CRM consultants, integrators and resellers: resell Centaur with a recurring margin, own the client relationship and keep all services revenue; apply or register a deal
 - [AI sales agents](https://www.centaurcrm.com/ai-sales-agents.html): what each of the six agents does and how you stay in control
 - [Our story](https://www.centaurcrm.com/our-story.html): why a 30-year sales veteran built Centaur
 - [Switching to Centaur](https://www.centaurcrm.com/switching.html): during the beta we guide your import on a Microsoft Teams call, at no cost; your data never leaves your hands
