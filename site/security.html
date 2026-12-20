@@ -58,8 +58,9 @@
     <div class="sec-trust">
       <div>
         <h2>Built on certified infrastructure</h2>
+        <p class="sec-region">Your data is hosted in the United States (US East). The app, its file storage and the database all run there.</p>
         <div class="prov-grid">
-          <div class="prov"><span class="k">Hosting</span><b>Vercel</b><p>Runs the app and stores our encrypted nightly backups. SOC 2 Type 2 and ISO 27001:2022. Encrypted at rest and in transit, with automatic DDoS protection.</p><p><a class="prov-link" href="https://vercel.com/security" target="_blank" rel="noopener">Vercel security ↗</a></p></div>
+          <div class="prov"><span class="k">Hosting</span><b>Vercel</b><p>Runs the app, and its file storage holds our encrypted nightly backups. SOC 2 Type 2 and ISO 27001:2022. Encrypted at rest and in transit, with automatic DDoS protection.</p><p><a class="prov-link" href="https://vercel.com/security" target="_blank" rel="noopener">Vercel security ↗</a></p></div>
           <div class="prov"><span class="k">Database</span><b>Neon (Postgres)</b><p>SOC 2 Type II, ISO 27001 and ISO 27701. Encrypted at rest (AES-256), TLS 1.2+ on every connection, daily encrypted backups.</p><p><a class="prov-link" href="https://neon.com/security" target="_blank" rel="noopener">Neon security ↗</a></p></div>
           <div class="prov"><span class="k">Fast data store</span><b>Upstash (Redis)</b><p>Holds sign-in sessions and the small values the app reads on every request. Every connection is encrypted.</p><p><a class="prov-link" href="https://trust.upstash.com" target="_blank" rel="noopener">Upstash Trust Center ↗</a></p></div>
           <div class="prov"><span class="k">AI</span><b>Your own Anthropic account</b><p>SOC 2 Type II, ISO 27001 and ISO 42001. You bring your own key, and Anthropic doesn't train its models on your data.</p><p><a class="prov-link" href="https://trust.anthropic.com" target="_blank" rel="noopener">Anthropic Trust Center ↗</a></p></div>
@@ -71,8 +72,8 @@
         <ul class="own-list">
           <li>Every connection is encrypted, and browsers are told never to connect without it.</li>
           <li>Passwords are hashed (scrypt). We never see or store them.</li>
-          <li>Your keys for AI, Microsoft 365 and your data provider are encrypted (AES-256-GCM) before they're stored.</li>
-          <li>Each company's data lives in its own workspace, checked on the server on every request.</li>
+          <li>Your keys for AI, Microsoft 365 and your data provider are encrypted (AES-256-GCM) before they're stored. Our own encryption keys are held in our hosting provider's encrypted secret store, never in our code.</li>
+          <li>Each company's data lives in its own workspace. Every stored record is tagged with its workspace, and the server refuses any read or write outside it.</li>
           <li>Role-based access: you decide what each role can see and do.</li>
           <li>Sign-in attempts are rate limited to stop password guessing.</li>
           <li>We review our code for security regularly and fix what we find.</li>
@@ -105,8 +106,15 @@
           <li>Your AI provider and Microsoft 365 or Google Workspace connections are yours: revoke them at any time from your own accounts.</li>
         </ul>
       </div>
+      <div>
+        <h2>If something goes wrong</h2>
+        <ul class="own-list">
+          <li>If we confirm a breach affecting your data, we tell you within 48 hours, with what happened and what we're doing about it.</li>
+          <li>We report to the regulator within 72 hours where the law requires it.</li>
+        </ul>
+      </div>
     </div>
-    <p class="sec-note">The certifications above belong to our providers. Centaur CRM itself is not yet certified. We're happy to share the full list of providers, with their certificates, with every company that joins the beta. Found a security issue? Email <a href="mailto:info@centaurcrm.com">info@centaurcrm.com</a> and we'll get straight on it.</p>
+    <p class="sec-note">The certifications above belong to our providers. Centaur CRM itself is not yet certified. We're happy to share the full list of providers, with their certificates, with every company that joins the beta. Found a security issue? Email <a href="mailto:security@centaurcrm.com">security@centaurcrm.com</a> and we'll get straight on it.</p>
 
   </div>
 </main>

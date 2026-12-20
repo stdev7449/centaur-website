@@ -62,6 +62,7 @@ th { color: var(--text); font-weight: 600; }
 .sec-trust { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; padding-bottom: 24px; }
 @media (max-width: 900px) { .sec-trust { grid-template-columns: 1fr; } }
 .sec-trust h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.sec-region { margin: -4px 0 16px; font-size: 14.5px; color: var(--text-dim); }
 .prov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 600px) { .prov-grid { grid-template-columns: 1fr; } }
 .prov { padding: 20px; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--surface); }
@@ -169,7 +170,7 @@ details.faq p { margin-top: 10px; }
 .wp .wp-get, .wp-form .btn { border: 0; cursor: pointer; font-family: inherit; }
 
 /* Security: more sections */
-.sec-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.sec-more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 40px; }
 .sec-more h2 { font-size: 1.25rem; margin: 0 0 12px; }
 @media (max-width: 860px) { .sec-more { grid-template-columns: 1fr; gap: 18px; } }
 .sec-more + .sec-note { margin-top: 28px; }
