@@ -87,6 +87,7 @@
         <ul class="own-list">
           <li>Every workspace is backed up every night, as one file encrypted (AES-256-GCM) before it leaves our servers.</li>
           <li>We keep every nightly backup for 30 days, then one a month for a year, so we can restore a workspace if something goes badly wrong.</li>
+          <li>Each workspace's backups are encrypted with a key of its own, kept encrypted under our main key.</li>
           <li>Deleted records go to a recycle bin for 30 days, so a mistake can be undone without us.</li>
         </ul>
       </div>
@@ -102,7 +103,7 @@
         <h2>If you leave</h2>
         <ul class="own-list">
           <li>Your company has 30 days to take a full export of its data.</li>
-          <li>We then delete your workspace. Encrypted backups that contain it are removed as they age out, within 12 months.</li>
+          <li>We then delete your workspace and destroy its backup key, so its backups can no longer be read by anyone, including us, and we delete them. Backups taken before 21 December 2026 are removed as they age out, within 12 months.</li>
           <li>Your AI provider and Microsoft 365 or Google Workspace connections are yours: revoke them at any time from your own accounts.</li>
         </ul>
       </div>
