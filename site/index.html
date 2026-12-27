@@ -34,7 +34,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
 
 <style>
   /* ============================================================
@@ -572,6 +572,114 @@
   .xcard b { font-family: "Archivo", sans-serif; font-size: 1.2rem; color: #fff; line-height: 1.2; }
   .xcard .xd { font-size: 14.5px; color: var(--text-dim); flex: 1; }
   .xcard .xgo { margin-top: 6px; font-weight: 600; color: var(--violet-bright); }
+
+  /* ============================================================
+     NIGHT SKY — the home page's look (Dec 2026). A live starfield behind
+     the whole page, the logo leading the hero, a constellation line
+     threading the three challenges. Layered over the rules above.
+     ============================================================ */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+  .announce, main, footer { position: relative; z-index: 1; }
+  main { overflow-x: clip; }
+  body, .hero, .alt, footer { background: transparent; }
+  .alt { border-color: transparent; }
+  .glow-sec::before { opacity: .6; }
+  footer { border-top: 1px solid rgba(171,157,255,.14); }
+
+  /* The logo: wide, heavy and tracked out — CENTAUR in white, CRM in violet */
+  .brand, .hero-logo { font-stretch: 125%; }
+  .brand .nm-1, .hero-logo .nm-1 { color: #ECEAF5; }
+  footer .brand { font-family: "Archivo", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .075em; }
+
+  /* Hero */
+  .hero::before { top: 40px; width: min(900px, 120vw); height: 420px; background: radial-gradient(closest-side, rgba(139,124,246,.28), transparent); }
+  .hero .wrap { padding-top: 84px; padding-bottom: 40px; }
+  .hero-logo { display: inline-flex; align-items: center; gap: .5em; font-family: "Archivo", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .075em; font-size: clamp(26px, 4.4vw, 56px); line-height: 1; white-space: nowrap; }
+  .hero-logo svg { width: 1.5em; height: 1.5em; flex: none; filter: drop-shadow(0 0 18px rgba(139,124,246,.7)); }
+  .hero-logo .nm-2 { color: var(--violet); }
+  .hero-logo circle { transform-box: fill-box; transform-origin: center; animation: ns-tw 3.2s ease-in-out infinite; }
+  .hero-logo circle:nth-child(2) { animation-delay: -.45s; } .hero-logo circle:nth-child(3) { animation-delay: -.9s; }
+  .hero-logo circle:nth-child(4) { animation-delay: -1.35s; } .hero-logo circle:nth-child(5) { animation-delay: -1.8s; }
+  .hero-logo circle:nth-child(6) { animation-delay: -2.25s; } .hero-logo circle:nth-child(7) { animation-delay: -2.7s; }
+  @keyframes ns-tw { 50% { opacity: .55; transform: scale(.82); } }
+  .hero-top .eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 34px; }
+  .hero-top .eyebrow::before, .hero-top .eyebrow::after { content: ""; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--violet-bright)); }
+  .hero-top .eyebrow::after { transform: scaleX(-1); }
+  .hero-top { max-width: 980px; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 80px); line-height: 1.02; font-weight: 800; max-width: 16ch; margin: 20px auto 0; }
+  .hero h1 .glow { background: linear-gradient(90deg, #AB9DFF, #D3CAFF, #AB9DFF); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: ns-sh 6s linear infinite; }
+  @keyframes ns-sh { to { background-position: -200% 0; } }
+  .hero .lead { font-size: 18px; max-width: 680px; margin-top: 24px; }
+  .hero-shot { max-width: 1040px; margin-top: 70px; }
+  @property --ns-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .hero-shot .panel {
+    border: 1px solid transparent; border-radius: 18px;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--ns-a), rgba(171,157,255,.25) 0 70%, #AB9DFF 85%, rgba(171,157,255,.25) 100%) border-box;
+    outline: 1px solid rgba(171,157,255,.18); outline-offset: 22px;
+    box-shadow: 0 30px 120px -30px rgba(139,124,246,.6);
+    animation: ns-spin 6s linear infinite;
+  }
+  @keyframes ns-spin { to { --ns-a: 360deg; } }
+  .hero-shot .panel-head { background: transparent; }
+  .hero-shot figcaption { margin-top: 46px; }
+
+  /* Sections */
+  section { padding: 120px 0; }
+  #why .sec-head, #explore .sec-head { text-align: center; max-width: 800px; margin: 0 auto 64px; }
+  .sec-head h2 { font-size: clamp(32px, 4.4vw, 58px); font-weight: 800; line-height: 1.05; }
+
+  /* The challenge: three cards hung off a constellation line that draws as you scroll */
+  .ns-thread { position: relative; }
+  .ns-thread > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .ns-thread path { fill: none; stroke: url(#nsTg); stroke-width: 1.5; stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * (1 - var(--p, 0))); }
+  .pains { gap: 28px; position: relative; }
+  .pain { position: relative; padding: 62px 28px 30px; border-radius: 20px; background: rgba(18,17,28,.75); border: 1px solid rgba(171,157,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .pain::before { content: ""; position: absolute; top: -11px; left: 28px; width: 22px; height: 22px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 6px rgba(139,124,246,.18), 0 0 24px #8B7CF6; }
+  .pain h3 { font-size: 22px; line-height: 1.2; }
+  .pain p { font-size: 15.5px; margin-top: 10px; }
+  @media (min-width: 901px) { .pain:nth-child(2) { margin-top: 60px; } .pain:nth-child(3) { margin-top: 120px; } }
+  @media (max-width: 900px) { .pains { gap: 40px; padding-left: 28px; } .pain::before { left: -39px; top: 28px; } .pain { padding: 28px 22px; } }
+  .answer { max-width: 860px; margin: 80px auto 0; text-align: center; }
+  .answer > p:first-child { font: 600 clamp(21px, 2.2vw, 27px)/1.4 "Archivo", sans-serif; letter-spacing: -.015em; color: var(--text); }
+  .answer strong { color: var(--violet-bright); }
+  .answer .founder { margin-top: 22px; font-size: 16px; }
+
+  /* Pick where to start: glowing star icons, a soft light in the corner */
+  .xcard { position: relative; overflow: hidden; padding: 30px; border-radius: 20px; background: rgba(18,17,28,.8); border-color: rgba(171,157,255,.14); transition: border-color .3s, transform .3s; }
+  .xcard:hover, .xcard:focus-visible { border-color: rgba(171,157,255,.5); transform: translateY(-4px); }
+  .xcard::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; background: radial-gradient(closest-side, rgba(139,124,246,.35), transparent); opacity: .4; transition: opacity .3s, transform .5s; pointer-events: none; }
+  .xcard:hover::after { opacity: 1; transform: scale(1.3); }
+  .xcard::before { content: ""; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 10px; flex: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z'/%3E%3C/svg%3E") center/22px no-repeat, radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0);
+    box-shadow: 0 0 22px rgba(139,124,246,.55); }
+  .xcard:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.2'/%3E%3Cpath d='M5.5 20a6.5 6.5 0 0 1 13 0'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M21 20H3'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h12M13 6l6 6-6 6'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l16-6v14L3 13z'/%3E%3Cpath d='M7 13.5V18h3v-3.4'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard:nth-child(6)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7.5 3v6c0 4.6-3.2 7.9-7.5 9-4.3-1.1-7.5-4.4-7.5-9V6z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 30%, #AB9DFF, #6D5DE0); }
+  .xcard b { font-size: 22px; }
+  .xcard .xd { font-size: 15px; }
+
+  /* The form, on glass */
+  .enq { padding: clamp(28px, 5vw, 60px); border-radius: 28px; background: rgba(14,13,22,.82); border: 1px solid rgba(171,157,255,.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); gap: 56px; }
+  .enq-copy h2 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; }
+  .enq-form { background: rgba(255,255,255,.02); }
+  .enq-copy li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 8px; border-radius: 50%; background: var(--violet-bright); box-shadow: 0 0 10px var(--violet); }
+
+  @media (max-width: 640px) {
+    section { padding: 80px 0; }
+    .hero .wrap { padding-top: 56px; }
+    .hero-top .eyebrow { justify-content: flex-start; }
+    .hero-top .eyebrow::before { display: none; }
+    .hero-shot { margin-top: 52px; }
+    .hero-shot .panel { outline-offset: 10px; border-radius: 14px; }
+    #why .sec-head, #explore .sec-head { text-align: left; }
+    .answer { text-align: left; }
+  }
+  @media (max-width: 420px) { header .brand { font-size: 14.5px; gap: 8px; } header .brand .c-mark { width: 21px; height: 21px; } .nav-cta .btn { padding: 9px 14px !important; font-size: 14px; } }
+  @media (max-width: 340px) { header .brand { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .hero-logo circle, .hero h1 .glow, .hero-shot .panel { animation: none; } }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -579,6 +687,7 @@
 <script defer src="/consent.js"></script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="announce" id="announceBar">
   <div class="wrap">
     <span>✦ Beta open: free during the beta. Limited places.</span>
@@ -627,9 +736,24 @@
 
   <!-- HERO -->
   <section class="hero">
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-top">
+        <div class="hero-logo" aria-hidden="true"><svg  viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="cgHero" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#AB9DFF"/><stop offset="0.55" stop-color="#8B7CF6"/><stop offset="1" stop-color="#6D5DE0"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(4 6)" stroke="url(#cgHero)" stroke-width="2.5" opacity="0.55" stroke-linecap="round">
+          <line x1="58" y1="57" x2="72" y2="42"/><line x1="58" y1="57" x2="34" y2="64"/><line x1="34" y1="64" x2="22" y2="46"/>
+          <line x1="22" y1="46" x2="32" y2="28"/><line x1="32" y1="28" x2="50" y2="17"/><line x1="50" y1="17" x2="72" y2="42"/>
+          <line x1="72" y1="42" x2="32" y2="28"/><line x1="58" y1="57" x2="74" y2="72"/>
+        </g>
+        <g transform="translate(4 6)" fill="url(#cgHero)">
+          <circle cx="58" cy="57" r="8"/><circle cx="72" cy="42" r="5.5"/><circle cx="50" cy="17" r="4"/>
+          <circle cx="32" cy="28" r="3.5"/><circle cx="22" cy="46" r="3"/><circle cx="34" cy="64" r="3.5"/><circle cx="74" cy="72" r="2.5"/>
+        </g>
+      </svg><span><span class="nm-1">Centaur</span> <span class="nm-2">CRM</span></span></div>
         <span class="eyebrow">The AI-native CRM</span>
         <h1>How much more would your reps sell <span class="glow">without the admin?</span></h1>
         <p class="lead">Centaur is the CRM with six AI agents built in. They answer inquiries, book meetings and keep every deal up to date from your emails and calls, so your reps can get back to selling. Your email campaigns run in it too, so you can follow each buyer from first click to closed deal.</p>
@@ -859,102 +983,77 @@
     });
   })();
 
-  // ── Constellation canvas — the brand mark, made ambient ──────────────
+  // ── Night sky: a starfield behind the page; stars near the cursor join up ──
   (function () {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var LINK = [[0,1],[0,5],[5,4],[4,3],[3,2],[2,1],[1,3],[0,6]];
-    var BASE = [[58,57],[72,42],[50,17],[32,28],[22,46],[34,64],[74,72]];
-
-    function build(canvas, opts) {
-      var ctx = canvas.getContext("2d");
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var W = 0, H = 0, stars = [], mouse = { x: -999, y: -999 };
-
-      function resize() {
-        W = canvas.clientWidth; H = canvas.clientHeight;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = [];
-        for (var i = 0; i < opts.count; i++) {
-          stars.push({
-            x: Math.random() * W, y: Math.random() * H,
-            r: Math.random() * 1.4 + 0.4,
-            vx: (Math.random() - 0.5) * 0.12,
-            vy: (Math.random() - 0.5) * 0.12,
-            tw: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      function figure() {
-        var s = Math.min(W, H) * opts.figScale;
-        var ox = opts.figX * W - s * 0.5, oy = opts.figY * H - s * 0.5;
-        return BASE.map(function (p) { return [ox + p[0] / 100 * s, oy + p[1] / 100 * s]; });
-      }
-
-      function frame() {
-        ctx.clearRect(0, 0, W, H);
-        var fig = figure();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = opts.figLine;
-        for (var l = 0; l < LINK.length; l++) {
-          var a = fig[LINK[l][0]], b = fig[LINK[l][1]];
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-        }
-        for (var f = 0; f < fig.length; f++) {
-          ctx.beginPath();
-          ctx.fillStyle = opts.figDot;
-          ctx.arc(fig[f][0], fig[f][1], f === 0 ? 4.5 : 3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        for (var i = 0; i < stars.length; i++) {
-          var st = stars[i];
-          if (!reduce) {
-            st.x += st.vx; st.y += st.vy; st.tw += 0.02;
-            if (st.x < 0) st.x += W; if (st.x > W) st.x -= W;
-            if (st.y < 0) st.y += H; if (st.y > H) st.y -= H;
-            var dx = st.x - mouse.x, dy = st.y - mouse.y, d = dx * dx + dy * dy;
-            if (d < 15000) {
-              var pull = (1 - d / 15000) * 0.4;
-              st.x -= dx / Math.sqrt(d + 1) * pull;
-              st.y -= dy / Math.sqrt(d + 1) * pull;
-            }
-          }
-          var a2 = 0.30 + Math.sin(st.tw) * 0.22;
-          ctx.beginPath();
-          ctx.fillStyle = "rgba(150,135,250," + a2.toFixed(3) + ")";
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (!reduce) requestAnimationFrame(frame);
-      }
-
-      window.addEventListener("resize", function () { resize(); if (reduce) frame(); });
-      canvas.parentElement.addEventListener("mousemove", function (e) {
-        var rc = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rc.left; mouse.y = e.clientY - rc.top;
-      });
-      canvas.parentElement.addEventListener("mouseleave", function () { mouse.x = -999; mouse.y = -999; });
-
-      resize();
-      frame();
+    var cv = document.getElementById("sky");
+    if (!cv) return;
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, S = [], m = { x: -9e3, y: -9e3 }, sy = window.scrollY;
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(W * H / 9000); S = [];
+      for (var i = 0; i < n; i++) S.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + 0.3, t: Math.random() * 6.3, v: Math.random() * 0.12 + 0.02, z: Math.random() });
     }
-
-    var hero = document.getElementById("heroCanvas");
-    if (hero) build(hero, {
-      count: 88, figScale: 0.62, figX: 0.74, figY: 0.42,
-      figLine: "rgba(139,124,246,0.34)", figDot: "rgba(171,157,255,0.9)"
-    });
-    var cta = document.getElementById("ctaCanvas");
-    if (cta) build(cta, {
-      count: 55, figScale: 0.5, figX: 0.5, figY: 0.5,
-      figLine: "rgba(139,124,246,0.18)", figDot: "rgba(171,157,255,0.45)"
-    });
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var dy = window.scrollY - sy; sy = window.scrollY;
+      for (var i = 0; i < S.length; i++) {
+        var s = S[i];
+        if (!reduce) { s.t += 0.02; s.y -= s.v + dy * s.z * 0.15; if (s.y < -4) s.y += H + 8; if (s.y > H + 4) s.y -= H + 8; }
+        ctx.fillStyle = "rgba(171,157,255," + (0.25 + Math.sin(s.t) * 0.2 + s.z * 0.3).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      ctx.lineWidth = 0.7;
+      for (var j = 0; j < S.length; j++) {
+        var p = S[j], d = Math.hypot(p.x - m.x, p.y - m.y); if (d > 150) continue;
+        for (var k = j + 1; k < S.length; k++) {
+          var q = S[k], e = Math.hypot(q.x - m.x, q.y - m.y); if (e > 150) continue;
+          var pq = Math.hypot(p.x - q.x, p.y - q.y); if (pq > 90) continue;
+          ctx.strokeStyle = "rgba(171,157,255," + ((1 - pq / 90) * (1 - Math.max(d, e) / 150) * 0.8).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", function () { size(); if (reduce) draw(); });
+    window.addEventListener("pointermove", function (e) { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", function () { m.x = m.y = -9e3; });
+    size(); draw();
   })();
-
+  // ── The challenge: a constellation line through the three cards, drawn as you scroll ──
+  (function () {
+    var pains = document.querySelector("#why .pains");
+    if (!pains) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var th = document.createElement("div"); th.className = "ns-thread";
+    pains.parentNode.insertBefore(th, pains); th.appendChild(pains);
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<defs><linearGradient id="nsTg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AB9DFF"/><stop offset="1" stop-color="#6D5DE0"/></linearGradient></defs><path/>';
+    th.insertBefore(svg, pains);
+    var path = svg.querySelector("path"), cards = pains.querySelectorAll(".pain");
+    function lay() {
+      var r0 = th.getBoundingClientRect(), pts = [];
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect(), b = getComputedStyle(c, "::before");
+        pts.push([r.left + parseFloat(b.left) + 11 - r0.left, r.top + parseFloat(b.top) + 11 - r0.top]);
+      });
+      path.setAttribute("d", "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L"));
+      th.style.setProperty("--len", path.getTotalLength().toFixed(0));
+    }
+    function prog() {
+      lay();
+      var r = th.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.8 - r.top) / (r.height * 0.9)));
+      th.style.setProperty("--p", p.toFixed(3));
+    }
+    prog();
+    window.addEventListener("resize", prog); window.addEventListener("scroll", prog, { passive: true });
+    if (document.fonts) document.fonts.ready.then(prog);
+  })();
   // ── Reveal on scroll (from a visible resting state) ──────────────────
   (function () {
-    var els = document.querySelectorAll(".sec-head, .agent, .step, .shot, .feat, .vs-col, .why-body, .why-aside, .price-card, .beta, .realcard");
+    var els = document.querySelectorAll(".sec-head, .pain, .xcard, .answer, .agent, .step, .shot, .feat, .vs-col, .why-body, .why-aside, .price-card, .beta, .realcard");
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       els.forEach(function (el) { el.classList.add("in"); });
       return;
