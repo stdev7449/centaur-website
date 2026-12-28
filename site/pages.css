@@ -30,6 +30,12 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(9,9,14,0.86); b
 .btn { display: inline-flex; align-items: center; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; background: var(--violet); color: #0B0A12; white-space: nowrap; }
 .btn:hover { background: var(--violet-bright); }
 @media (max-width: 600px) { .back { display: none; } .brand { font-size: 16px; } }
+/* The logo: wide, heavy and tracked out (CENTAUR white, CRM violet), as on the home page */
+.brand { font-stretch: 125%; letter-spacing: 0.075em; }
+.brand .nm-1 { color: #ECEAF5; }
+footer .brand { font-family: "Archivo", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.075em; font-stretch: 125%; }
+@media (max-width: 420px) { header .brand { font-size: 14.5px; gap: 8px; } header .brand svg { width: 21px; height: 21px; } header .btn { padding: 9px 14px; font-size: 14px; } }
+@media (max-width: 340px) { header .brand { font-size: 13px; } }
 
 .page-head { padding: 72px 0 40px; background: radial-gradient(60% 120% at 20% 0%, rgba(120,104,240,0.16), transparent 70%); }
 .eyebrow { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet-bright); }
